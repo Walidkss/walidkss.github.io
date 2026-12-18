@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.walidkss.twa",
+        "sha256_cert_fingerprints": ["1E:C5:FD:84:59:C4:2B:F5:20:32:E9:16:33:60:CA:7D:33:3C:6E:4A:61:1F:A4:78:11:ED:05:72:55:7B:87:17"]
+      }
+    }]
