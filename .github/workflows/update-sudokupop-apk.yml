@@ -1,0 +1,32 @@
+name: Update SudokuPop.apk
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/update-sudokupop-apk.yml'
+      - 'update-apk-trigger.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download latest SudokuPop.apk from SudokuPop-Android
+        run: |
+          set -e
+          curl -sfL https://github.com/Walidkss/SudokuPop-Android/raw/main/SudokuPop.apk -o SudokuPop.apk.new
+          ls -lh SudokuPop.apk.new
+          if strings SudokuPop.apk.new | grep -qi 'nap5k'; then echo 'MONETAG FOUND'; exit 1; fi
+          mv SudokuPop.apk.new SudokuPop.apk
+      - name: Commit APK
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add SudokuPop.apk
+          git commit -m "SudokuPop.apk v1.1 AdMob, Monetag removed [skip ci]" || echo "APK unchanged"
+          git push
